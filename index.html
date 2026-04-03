@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>माँ लक्ष्मी टेंट हाउस</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#f5f5f5; }
+
+header {
+    background: linear-gradient(to right,#b30000,#ff4d4d);
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+nav {
+    background:#800000;
+    text-align:center;
+    padding:10px;
+}
+
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.slider {
+    width:100%;
+    height:250px;
+    overflow:hidden;
+}
+
+.slider img {
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.section {
+    background:white;
+    margin:10px;
+    padding:20px;
+    border-radius:10px;
+}
+
+.gallery {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.gallery img {
+    width:250px;
+    margin:10px;
+    border-radius:10px;
+}
+
+input, textarea {
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+
+button {
+    background:green;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+}
+
+footer {
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>माँ लक्ष्मी टेंट हाउस</h1>
+<p>बमनगर, समपुरा नगर, जिला लखीमपुर खीरी</p>
+</header>
+
+<nav>
+<a href="#home">होम</a>
+<a href="#gallery">गैलरी</a>
+<a href="#booking">बुकिंग</a>
+<a href="#contact">संपर्क</a>
+</nav>
+
+<!-- 🔥 Slider -->
+<div class="slider">
+<img id="slide" src="img1.jpg">
+</div>
+
+<div class="section" id="home">
+<h2>हमारे बारे में</h2>
+<p>हम शादी, पार्टी, बर्थडे और सभी प्रकार के फंक्शन के लिए टेंट, लाइटिंग और डेकोरेशन की बेहतरीन सुविधा प्रदान करते हैं।</p>
+</div>
+
+<!-- 📸 Gallery -->
+<div class="section" id="gallery">
+<h2>हमारा काम</h2>
+
+<div class="gallery">
+<img src="img1.jpg">
+<img src="img2.jpg">
+<img src="img3.jpg">
+<img src="img4.jpg">
+<img src="img5.jpg">
+<img src="img6.jpg">
+</div>
+
+</div>
+
+<!-- 📋 Booking -->
+<div class="section" id="booking">
+<h2>बुकिंग करें</h2>
+
+<form onsubmit="sendToWhatsApp(event)">
+<input type="text" id="name" placeholder="नाम" required>
+<input type="tel" id="phone" placeholder="मोबाइल नंबर" required>
+<input type="date" id="date" required>
+<textarea id="details" placeholder="इवेंट डिटेल" required></textarea>
+
+<button type="submit">बुक करें</button>
+</form>
+
+</div>
+
+<!-- 📞 Contact -->
+<div class="section" id="contact">
+<h2>संपर्क करें</h2>
+<p>📞 +91 9129437369</p>
+<p>📍 बमनगर, समपुरा नगर, जिला लखीमपुर खीरी</p>
+
+<a href="https://wa.me/919129437369">
+<button>WhatsApp करें</button>
+</a>
+</div>
+
+<footer>
+<p>© माँ लक्ष्मी टेंट हाउस</p>
+</footer>
+
+<script>
+
+// 🔥 Slider JS
+let images = ["img1.jpg","img2.jpg","img3.jpg","img4.jpg","img5.jpg","img6.jpg"];
+let i = 0;
+
+setInterval(() => {
+    i = (i + 1) % images.length;
+    document.getElementById("slide").src = images[i];
+}, 3000);
+
+// 📲 WhatsApp Booking
+function sendToWhatsApp(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let date = document.getElementById("date").value;
+    let details = document.getElementById("details").value;
+
+    let msg = `बुकिंग रिक्वेस्ट:%0Aनाम: ${name}%0Aमोबाइल: ${phone}%0Aतारीख: ${date}%0Aडिटेल: ${details}`;
+
+    window.open(`https://wa.me/919129437369?text=${msg}`,'_blank');
+}
+
+</script>
+
+</body>
+</html>
